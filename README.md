@@ -1,78 +1,101 @@
 # Restaurant Inventory System
 
 ## Overview
-Comprehensive database design project for optimizing restaurant inventory operations. Designed normalized and denormalized data models with detailed Entity-Relationship Diagrams to manage relationships among managers, staff, suppliers, POS systems, and inventory.
+Comprehensive database design project for optimizing restaurant inventory operations. Designed normalized data models with detailed Entity-Relationship Diagrams to manage relationships among managers, staff, suppliers, POS systems, and inventory.
 
 ## Project Description
 Created a scalable database architecture to streamline restaurant inventory management. The system defines clear relationships between key entities and includes risk assessments and use cases to identify vulnerabilities and improve operational resilience.
 
 ## Entity-Relationship Diagrams
 
-### Normalized Data Model
-![Normalized ERD](normalized-erd.png)
+### Relational Schema Model
+![Relational Schema](relational-schema.png)
 
-The normalized model eliminates data redundancy and ensures data integrity through proper table relationships and normalization rules (3NF). This structure optimizes for data consistency and maintenance.
+This relational schema shows the complete database structure with all entities, attributes, and data types. The model includes:
+- **ResStoreManager**: Manager information and restaurant assignments
+- **Restaurant**: Restaurant details and employee counts
+- **ResStaff**: Staff information and working hours
+- **PosSystem**: Point of Sale system integration with inventory
+- **Supplier**: Supplier information and delivery tracking
+- **ResOrder**: Restaurant orders and customer information
+- **RES_Ingredients**: Ingredient tracking for orders
+
+**Key Features:**
+- Properly defined primary keys (indicated by key symbols)
+- Foreign key relationships connecting related entities
+- Normalized structure to eliminate data redundancy
+- Comprehensive attribute definitions with appropriate data types
 
 ---
 
-### Denormalized Data Model
-![Denormalized ERD](denormalized-erd.png)
+### Entity-Relationship Diagram
+![Entity-Relationship Diagram](erd-diagram.png)
 
-The denormalized model is optimized for query performance in high-transaction scenarios. Strategic denormalization reduces join operations for frequently accessed data patterns in restaurant operations.
+This ERD provides a conceptual view of the database showing entities and their relationships:
+- **Manages Relationship**: Connects ResStoreManager to PosSystem
+- **Has Relationships**: Links Restaurant to Staff and Restaurant to ResStoreManager
+- **Notifies Relationships**: Connects POSSystem to both Supplier and ResStaff
+- **Adjusts Relationship**: Links POSSystem to Restaurant Orders
 
----
-
-### Entity Relationships Overview
-![Entity Relationships](entity-relationships.png)
-
-Comprehensive view showing relationships among all system entities including managers, staff, suppliers, POS systems, and inventory items.
+**Relationship Cardinalities:**
+- One-to-many relationships between managers and restaurants
+- Many-to-many relationships handled through proper junction tables
+- Clear business logic flow from suppliers through POS to orders
 
 ## Key Features
 
-### Data Models
-- **Normalized Design**: Ensures data integrity and eliminates redundancy
-- **Denormalized Design**: Optimized for query performance and reporting
-- **Flexible Architecture**: Supports both OLTP and OLAP requirements
-
 ### Entity Management
-- **Manager Entities**: Role-based access and responsibility tracking
-- **Staff Management**: Employee scheduling and task assignment
-- **Supplier Relations**: Vendor management and ordering workflows
-- **POS Integration**: Real-time inventory updates from sales
-- **Inventory Control**: Stock levels, reorder points, and usage tracking
+- **Manager Control**: ResStoreManager oversees restaurant operations and POS systems
+- **Staff Management**: Track employee information, hours worked, and assignments
+- **Supplier Relations**: Monitor supplier details, shipment status, and delivery timing
+- **POS Integration**: Real-time inventory tracking through point-of-sale system
+- **Order Processing**: Customer order management with ingredient tracking
 
-### Risk Assessment
+### Database Design Principles
+- **Normalized Structure**: Eliminates data redundancy (3NF compliance)
+- **Referential Integrity**: Proper foreign key constraints maintain data consistency
+- **Scalability**: Architecture supports multiple restaurant locations
+- **Data Integrity**: Primary and foreign keys ensure accurate relationships
+
+### Risk Assessment & Use Cases
 - Identified system vulnerabilities and failure points
-- Developed mitigation strategies for data loss scenarios
-- Implemented backup and recovery procedures
-- Security considerations for sensitive business data
+- Developed mitigation strategies for data consistency
+- Implemented proper relationships to prevent orphaned records
+- Security considerations for staff and manager access levels
 
-## Use Cases
+## System Capabilities
 
-1. **Inventory Restocking**: Automated alerts when stock reaches reorder points
-2. **Supplier Order Management**: Track orders from placement to delivery
-3. **Staff Access Control**: Role-based permissions for inventory modifications
-4. **POS Transaction Processing**: Real-time inventory deduction on sales
-5. **Manager Reporting**: Generate inventory reports and analytics
+### Inventory Management
+- Track ingredient usage through POS system
+- Monitor stock levels across multiple restaurants
+- Automated alerts for low inventory
+- Supplier order integration
+
+### Staff Operations
+- Employee hour tracking (Res_Hours entity)
+- Role-based access through manager oversight
+- Restaurant assignment and scheduling
+- Performance tracking capabilities
+
+### Supplier Coordination
+- Delivery status monitoring (Timely, Cancelled, Delayed)
+- Supplier performance tracking
+- Order history and relationship management
+- Ingredient sourcing and procurement
 
 ## Technologies Used
 - **Visual Paradigm**: Database modeling and ERD creation
-- **SQL**: Database schema design and queries
 - **ERD Modeling**: Entity-relationship diagram development
-- **Database Design Principles**: Normalization, denormalization, optimization
-
-## Database Schema Highlights
-- Properly defined primary and foreign keys
-- Referential integrity constraints
-- Indexed fields for performance optimization
-- Scalable architecture for business growth
+- **Relational Schema Design**: Table structure and attribute definition
+- **SQL**: Database implementation planning
+- **Normalization**: Data structure optimization
 
 ## Business Impact
-- Streamlined inventory tracking and management
-- Reduced manual data entry errors
-- Improved supplier relationship management
-- Enhanced operational resilience through risk mitigation
-- Scalable design accommodates restaurant expansion
+- Streamlined multi-location restaurant management
+- Integrated inventory and POS systems
+- Improved supplier relationship tracking
+- Enhanced operational visibility through proper data relationships
+- Scalable design accommodates restaurant chain expansion
 
 ## Author
 **Khalia Anderson**  
